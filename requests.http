@@ -1,0 +1,56 @@
+### Create College
+POST http://127.0.0.1:8000/colleges
+Content-Type: application/json
+
+{ "name": "REVA University", "code": "REVA" }
+
+### Create Students
+POST http://127.0.0.1:8000/students
+Content-Type: application/json
+
+{ "college_id": 1, "name": "Varshaa Murthy", "email": "varshaa@example.com", "roll_no": "AIML-001" }
+
+### Create Event
+POST http://127.0.0.1:8000/events
+Content-Type: application/json
+
+{
+  "college_id": 1,
+  "title": "AI Workshop",
+  "event_type": "Workshop",
+  "starts_at": "2025-09-08T09:00:00",
+  "ends_at": "2025-09-08T12:00:00",
+  "location": "Auditorium",
+  "capacity": 100
+}
+
+### Register Student
+POST http://127.0.0.1:8000/events/1/register
+Content-Type: application/json
+
+{ "student_id": 1 }
+
+### Mark Attendance
+POST http://127.0.0.1:8000/events/1/attendance
+Content-Type: application/json
+
+{ "student_id": 1, "present": true }
+
+### Submit Feedback
+POST http://127.0.0.1:8000/events/1/feedback
+Content-Type: application/json
+
+{ "student_id": 1, "rating": 5, "comment": "Great session!" }
+
+### Reports
+GET http://127.0.0.1:8000/reports/event-popularity
+
+GET http://127.0.0.1:8000/reports/event/1
+
+GET http://127.0.0.1:8000/reports/student-participation
+
+GET http://127.0.0.1:8000/reports/top-active?limit=3
+
+GET http://127.0.0.1:8000/reports/filter?event_type=Workshop
+
+GET http://127.0.0.1:8000/reports/sql-samples
